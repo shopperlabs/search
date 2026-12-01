@@ -2,6 +2,24 @@
 
 All notable changes to `shopper/search` will be documented in this file.
 
+## v1.0.1 - 2026-12-01
+
+> Built for Shopper 3.0 (RC), PHP 8.3+, Laravel 12.x / 13.x.
+
+### Changed
+
+- `guzzlehttp/guzzle` is now required at `^7.15.2` (was `^7.8.2`). The previous constraint allowed Guzzle versions covered by 9 security advisories on cookie scoping, redirects and proxies: CVE-2026-69246, CVE-2026-69245, CVE-2026-67354, CVE-2026-67355, CVE-2026-67353, CVE-2026-59883, CVE-2026-67339, CVE-2026-55767 and CVE-2026-55568.
+- `illuminate/*` packages are now required at `^12.71|^13.40` (was `^12.68|^13.27`). This leaves out the Laravel versions affected by CVE-2026-128083 (task output injection in the concurrency process driver) and CVE-2026-102279 (XSS in the debug page).
+- `shopper/framework` and `shopper/http` are now required at `^3.0.0-rc.9` (was `^3.0.0-rc.4`), the release the add-on is tested against.
+
+Nothing changes in the add-on's own code.
+
+### Upgrading
+
+```bash
+composer update shopper/search shopper/framework shopper/http guzzlehttp/guzzle laravel/framework -W
+
+```
 ## v1.0.0 - 2026-10-22
 
 > [!IMPORTANT]
@@ -15,10 +33,12 @@ Shopper 3 is still a release candidate, so your application needs:
 "minimum-stability": "RC",
 "prefer-stable": true
 
+
 ```
 ```bash
 composer require shopper/search
 php artisan shopper:search:install
+
 
 ```
 The install command registers the add-on in `AppServiceProvider`. To register it by hand:
@@ -31,6 +51,7 @@ Shopper::addons([
     new SearchAddon,
 ]);
 
+
 ```
 Point Scout at Typesense in your `.env`, then build the indexes:
 
@@ -39,9 +60,11 @@ SCOUT_DRIVER=typesense
 TYPESENSE_API_KEY=xyz
 TYPESENSE_HOST=localhost
 
+
 ```
 ```bash
 php artisan scout:import "Shopper\Core\Models\Product"
+
 
 ```
 A product is indexed when it is saved, visible and already published. Nothing saves it again when a future `published_at` comes due, so schedule `scout:import` if you plan publications ahead. Facets are declared per model in `config/shopper/search.php`, published by the core.
