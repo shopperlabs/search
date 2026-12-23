@@ -24,8 +24,7 @@
   ],
   "require": {
     "php": "^8.3",
-    "guzzlehttp/guzzle": "^7.19.1",
-    "http-interop/http-factory-guzzle": "^1.2",
+    "guzzlehttp/guzzle": "^7.19.1|^8.8.1",
     "illuminate/console": "^12.71|^13.40",
     "illuminate/contracts": "^12.71|^13.40",
     "illuminate/database": "^12.71|^13.40",
